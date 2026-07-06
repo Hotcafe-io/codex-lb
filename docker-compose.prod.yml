@@ -24,6 +24,8 @@ services:
       retries: 3
       start_period: 30s
     restart: unless-stopped
+    networks:
+      - dokploy-network
     deploy:
       resources:
         limits:
@@ -34,3 +36,7 @@ services:
 volumes:
   codex-lb-data:
     name: codex-lb-data
+
+networks:
+  dokploy-network:
+    external: true
