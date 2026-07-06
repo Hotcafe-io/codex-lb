@@ -9,6 +9,7 @@ import { FirewallSection } from "@/features/firewall/components/firewall-section
 import { QuotaPlannerSection } from "@/features/quota-planner/components/quota-planner-section";
 import { buildSettingsUpdateRequest } from "@/features/settings/payload";
 import { AppearanceSettings } from "@/features/settings/components/appearance-settings";
+import { DiscordAlertsSettings } from "@/features/settings/components/discord-alerts-settings";
 import { ImportSettings } from "@/features/settings/components/import-settings";
 import { PasswordSettings } from "@/features/settings/components/password-settings";
 import { RoutingSettings } from "@/features/settings/components/routing-settings";
@@ -133,6 +134,7 @@ export function SettingsPage() {
                 void handleSave(buildSettingsUpdateRequest(settings, { apiKeyAuthEnabled: enabled }))
               }
             />
+            <DiscordAlertsSettings settings={settings} busy={busy} onSave={handleSave} />
             <FirewallSection />
             <QuotaPlannerSection />
             <StickySessionsSection />

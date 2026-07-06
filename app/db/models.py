@@ -567,6 +567,43 @@ class DashboardSettings(Base):
         server_default=text("'gpt-5.4-mini'"),
         nullable=False,
     )
+    discord_alerts_enabled: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        server_default=false(),
+        nullable=False,
+    )
+    discord_webhook_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    discord_alert_usage_threshold_pct: Mapped[float] = mapped_column(
+        Float,
+        default=95.0,
+        server_default=text("95.0"),
+        nullable=False,
+    )
+    discord_alert_on_usage: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default=true(),
+        nullable=False,
+    )
+    discord_alert_on_needs_login: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default=true(),
+        nullable=False,
+    )
+    discord_alert_on_plan_downgrade: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default=true(),
+        nullable=False,
+    )
+    discord_alert_on_account_connected: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default=true(),
+        nullable=False,
+    )
     additional_quota_routing_policies_json: Mapped[str] = mapped_column(
         Text,
         default="{}",
@@ -575,6 +612,24 @@ class DashboardSettings(Base):
     )
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+
+class AccountAlertState(Base):
+    __tablename__ = "account_alert_state"
+
+    account_id: Mapped[str] = mapped_column(
+        String,
+        ForeignKey("accounts.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    alert_kind: Mapped[str] = mapped_column(String, primary_key=True)
+    signature: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sent_at: Mapped[datetime] = mapped_column(
         DateTime,
         server_default=func.now(),
         onupdate=func.now(),

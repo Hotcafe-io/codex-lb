@@ -61,6 +61,13 @@ class DashboardSettingsResponse(DashboardModel):
     limit_warmup_cooldown_seconds: int = Field(ge=60)
     limit_warmup_min_available_percent: float = Field(gt=0.0, le=100.0)
     weekly_pace_working_days: str = _DEFAULT_WEEKLY_PACE_WORKING_DAYS
+    discord_alerts_enabled: bool
+    discord_webhook_url: str | None = None
+    discord_alert_usage_threshold_pct: float = Field(gt=0.0, le=100.0)
+    discord_alert_on_usage: bool
+    discord_alert_on_needs_login: bool
+    discord_alert_on_plan_downgrade: bool
+    discord_alert_on_account_connected: bool
     additional_quota_routing_policies: dict[str, str] = Field(default_factory=dict)
     additional_quota_policies: list[AdditionalQuotaPolicy] = Field(default_factory=list)
 
@@ -101,6 +108,25 @@ class DashboardSettingsUpdateRequest(DashboardModel):
     limit_warmup_cooldown_seconds: int | None = Field(default=None, ge=60)
     limit_warmup_min_available_percent: float | None = Field(default=None, gt=0.0, le=100.0)
     weekly_pace_working_days: str | None = None
+    discord_alerts_enabled: bool | None = None
+    discord_webhook_url: str | None = Field(default=None, max_length=2048)
+    discord_alert_usage_threshold_pct: float | None = Field(default=None, gt=0.0, le=100.0)
+    discord_alert_on_usage: bool | None = None
+    discord_alert_on_needs_login: bool | None = None
+    discord_alert_on_plan_downgrade: bool | None = None
+    discord_alert_on_account_connected: bool | None = None
+
+    @field_validator("discord_webhook_url")
+    @classmethod
+    def _normalize_discord_webhook_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip()
+        if not normalized:
+            return None
+        if not normalized.startswith(("http://", "https://")):
+            raise ValueError("discord_webhook_url must be an http(s) URL")
+        return normalized
 
     @field_validator("warmup_model")
     @classmethod

@@ -42,6 +42,13 @@ class DashboardSettingsData:
     limit_warmup_cooldown_seconds: int
     limit_warmup_min_available_percent: float
     weekly_pace_working_days: str
+    discord_alerts_enabled: bool
+    discord_webhook_url: str | None
+    discord_alert_usage_threshold_pct: float
+    discord_alert_on_usage: bool
+    discord_alert_on_needs_login: bool
+    discord_alert_on_plan_downgrade: bool
+    discord_alert_on_account_connected: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,6 +82,13 @@ class DashboardSettingsUpdateData:
     limit_warmup_cooldown_seconds: int
     limit_warmup_min_available_percent: float
     weekly_pace_working_days: str
+    discord_alerts_enabled: bool
+    discord_webhook_url: str | None
+    discord_alert_usage_threshold_pct: float
+    discord_alert_on_usage: bool
+    discord_alert_on_needs_login: bool
+    discord_alert_on_plan_downgrade: bool
+    discord_alert_on_account_connected: bool
 
 
 class SettingsService:
@@ -118,6 +132,13 @@ class SettingsService:
             limit_warmup_cooldown_seconds=row.limit_warmup_cooldown_seconds,
             limit_warmup_min_available_percent=row.limit_warmup_min_available_percent,
             weekly_pace_working_days=row.weekly_pace_working_days,
+            discord_alerts_enabled=row.discord_alerts_enabled,
+            discord_webhook_url=row.discord_webhook_url,
+            discord_alert_usage_threshold_pct=row.discord_alert_usage_threshold_pct,
+            discord_alert_on_usage=row.discord_alert_on_usage,
+            discord_alert_on_needs_login=row.discord_alert_on_needs_login,
+            discord_alert_on_plan_downgrade=row.discord_alert_on_plan_downgrade,
+            discord_alert_on_account_connected=row.discord_alert_on_account_connected,
         )
 
     async def update_settings(self, payload: DashboardSettingsUpdateData) -> DashboardSettingsData:
@@ -158,6 +179,13 @@ class SettingsService:
             limit_warmup_cooldown_seconds=payload.limit_warmup_cooldown_seconds,
             limit_warmup_min_available_percent=payload.limit_warmup_min_available_percent,
             weekly_pace_working_days=payload.weekly_pace_working_days,
+            discord_alerts_enabled=payload.discord_alerts_enabled,
+            discord_webhook_url=payload.discord_webhook_url,
+            discord_alert_usage_threshold_pct=payload.discord_alert_usage_threshold_pct,
+            discord_alert_on_usage=payload.discord_alert_on_usage,
+            discord_alert_on_needs_login=payload.discord_alert_on_needs_login,
+            discord_alert_on_plan_downgrade=payload.discord_alert_on_plan_downgrade,
+            discord_alert_on_account_connected=payload.discord_alert_on_account_connected,
         )
         return DashboardSettingsData(
             sticky_threads_enabled=row.sticky_threads_enabled,
@@ -194,6 +222,13 @@ class SettingsService:
             limit_warmup_cooldown_seconds=row.limit_warmup_cooldown_seconds,
             limit_warmup_min_available_percent=row.limit_warmup_min_available_percent,
             weekly_pace_working_days=row.weekly_pace_working_days,
+            discord_alerts_enabled=row.discord_alerts_enabled,
+            discord_webhook_url=row.discord_webhook_url,
+            discord_alert_usage_threshold_pct=row.discord_alert_usage_threshold_pct,
+            discord_alert_on_usage=row.discord_alert_on_usage,
+            discord_alert_on_needs_login=row.discord_alert_on_needs_login,
+            discord_alert_on_plan_downgrade=row.discord_alert_on_plan_downgrade,
+            discord_alert_on_account_connected=row.discord_alert_on_account_connected,
         )
 
 

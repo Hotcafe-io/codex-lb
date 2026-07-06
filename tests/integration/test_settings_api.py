@@ -487,3 +487,48 @@ async def test_account_proxy_binding_rejects_missing_targets(async_client):
     )
     assert missing_pool.status_code == 400
     assert missing_pool.json()["error"]["code"] == "proxy_pool_not_found"
+
+
+@pytest.mark.asyncio
+async def test_discord_alert_settings_defaults_and_roundtrip(async_client):
+    response = await async_client.get("/api/settings")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["discordAlertsEnabled"] is False
+    assert payload["discordWebhookUrl"] is None
+    assert payload["discordAlertUsageThresholdPct"] == 95.0
+    assert payload["discordAlertOnUsage"] is True
+    assert payload["discordAlertOnNeedsLogin"] is True
+    assert payload["discordAlertOnPlanDowngrade"] is True
+    assert payload["discordAlertOnAccountConnected"] is True
+
+    response = await async_client.put(
+        "/api/settings",
+        json={
+            "discordAlertsEnabled": True,
+            "discordWebhookUrl": "https://discord.com/api/webhooks/1/token",
+            "discordAlertUsageThresholdPct": 90.0,
+            "discordAlertOnUsage": True,
+            "discordAlertOnNeedsLogin": False,
+            "discordAlertOnPlanDowngrade": True,
+            "discordAlertOnAccountConnected": False,
+        },
+    )
+    assert response.status_code == 200
+    updated = response.json()
+    assert updated["discordAlertsEnabled"] is True
+    assert updated["discordWebhookUrl"] == "https://discord.com/api/webhooks/1/token"
+    assert updated["discordAlertUsageThresholdPct"] == 90.0
+    assert updated["discordAlertOnNeedsLogin"] is False
+    assert updated["discordAlertOnAccountConnected"] is False
+
+    # Blank webhook clears back to null.
+    cleared = await async_client.put("/api/settings", json={"discordWebhookUrl": "  "})
+    assert cleared.status_code == 200
+    assert cleared.json()["discordWebhookUrl"] is None
+
+
+@pytest.mark.asyncio
+async def test_discord_webhook_url_rejects_non_http(async_client):
+    response = await async_client.put("/api/settings", json={"discordWebhookUrl": "ftp://example.com/x"})
+    assert response.status_code == 422

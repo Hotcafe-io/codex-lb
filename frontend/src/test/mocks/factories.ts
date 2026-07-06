@@ -446,6 +446,13 @@ export function createDashboardSettings(
 		limitWarmupPrompt: "Say OK.",
 		limitWarmupCooldownSeconds: 3600,
 		limitWarmupMinAvailablePercent: 100,
+		discordAlertsEnabled: false,
+		discordWebhookUrl: null,
+		discordAlertUsageThresholdPct: 95,
+		discordAlertOnUsage: true,
+		discordAlertOnNeedsLogin: true,
+		discordAlertOnPlanDowngrade: true,
+		discordAlertOnAccountConnected: true,
 		...overrides,
 	});
 }

@@ -88,6 +88,13 @@ describe("ImportSettings", () => {
       limitWarmupCooldownSeconds: settings.limitWarmupCooldownSeconds,
       limitWarmupMinAvailablePercent: settings.limitWarmupMinAvailablePercent,
       weeklyPaceWorkingDays: settings.weeklyPaceWorkingDays,
+      discordAlertsEnabled: settings.discordAlertsEnabled,
+      discordWebhookUrl: settings.discordWebhookUrl,
+      discordAlertUsageThresholdPct: settings.discordAlertUsageThresholdPct,
+      discordAlertOnUsage: settings.discordAlertOnUsage,
+      discordAlertOnNeedsLogin: settings.discordAlertOnNeedsLogin,
+      discordAlertOnPlanDowngrade: settings.discordAlertOnPlanDowngrade,
+      discordAlertOnAccountConnected: settings.discordAlertOnAccountConnected,
     });
   });
 

@@ -132,6 +132,13 @@ def _dashboard_settings_response(settings) -> DashboardSettingsResponse:
         limit_warmup_cooldown_seconds=settings.limit_warmup_cooldown_seconds,
         limit_warmup_min_available_percent=settings.limit_warmup_min_available_percent,
         weekly_pace_working_days=settings.weekly_pace_working_days,
+        discord_alerts_enabled=settings.discord_alerts_enabled,
+        discord_webhook_url=settings.discord_webhook_url,
+        discord_alert_usage_threshold_pct=settings.discord_alert_usage_threshold_pct,
+        discord_alert_on_usage=settings.discord_alert_on_usage,
+        discord_alert_on_needs_login=settings.discord_alert_on_needs_login,
+        discord_alert_on_plan_downgrade=settings.discord_alert_on_plan_downgrade,
+        discord_alert_on_account_connected=settings.discord_alert_on_account_connected,
     )
 
 
@@ -546,6 +553,41 @@ async def update_settings(
                     if payload.weekly_pace_working_days is not None
                     else current.weekly_pace_working_days
                 ),
+                discord_alerts_enabled=(
+                    payload.discord_alerts_enabled
+                    if payload.discord_alerts_enabled is not None
+                    else current.discord_alerts_enabled
+                ),
+                discord_webhook_url=(
+                    payload.discord_webhook_url
+                    if "discord_webhook_url" in payload.model_fields_set
+                    else current.discord_webhook_url
+                ),
+                discord_alert_usage_threshold_pct=(
+                    payload.discord_alert_usage_threshold_pct
+                    if payload.discord_alert_usage_threshold_pct is not None
+                    else current.discord_alert_usage_threshold_pct
+                ),
+                discord_alert_on_usage=(
+                    payload.discord_alert_on_usage
+                    if payload.discord_alert_on_usage is not None
+                    else current.discord_alert_on_usage
+                ),
+                discord_alert_on_needs_login=(
+                    payload.discord_alert_on_needs_login
+                    if payload.discord_alert_on_needs_login is not None
+                    else current.discord_alert_on_needs_login
+                ),
+                discord_alert_on_plan_downgrade=(
+                    payload.discord_alert_on_plan_downgrade
+                    if payload.discord_alert_on_plan_downgrade is not None
+                    else current.discord_alert_on_plan_downgrade
+                ),
+                discord_alert_on_account_connected=(
+                    payload.discord_alert_on_account_connected
+                    if payload.discord_alert_on_account_connected is not None
+                    else current.discord_alert_on_account_connected
+                ),
             )
         )
     except ValueError as exc:
@@ -584,6 +626,13 @@ async def update_settings(
             "limit_warmup_cooldown_seconds",
             "limit_warmup_min_available_percent",
             "weekly_pace_working_days",
+            "discord_alerts_enabled",
+            "discord_webhook_url",
+            "discord_alert_usage_threshold_pct",
+            "discord_alert_on_usage",
+            "discord_alert_on_needs_login",
+            "discord_alert_on_plan_downgrade",
+            "discord_alert_on_account_connected",
         )
         if getattr(current, field_name) != getattr(updated, field_name)
     ]

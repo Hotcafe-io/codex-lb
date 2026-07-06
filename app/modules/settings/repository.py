@@ -51,6 +51,13 @@ class SettingsRepository:
             limit_warmup_cooldown_seconds=3600,
             limit_warmup_min_available_percent=100.0,
             weekly_pace_working_days="0,1,2,3,4,5,6",
+            discord_alerts_enabled=False,
+            discord_webhook_url=None,
+            discord_alert_usage_threshold_pct=95.0,
+            discord_alert_on_usage=True,
+            discord_alert_on_needs_login=True,
+            discord_alert_on_plan_downgrade=True,
+            discord_alert_on_account_connected=True,
         )
         self._session.add(row)
         try:
@@ -96,6 +103,13 @@ class SettingsRepository:
         limit_warmup_cooldown_seconds: int | None = None,
         limit_warmup_min_available_percent: float | None = None,
         weekly_pace_working_days: str | None = None,
+        discord_alerts_enabled: bool | None = None,
+        discord_webhook_url: str | None = None,
+        discord_alert_usage_threshold_pct: float | None = None,
+        discord_alert_on_usage: bool | None = None,
+        discord_alert_on_needs_login: bool | None = None,
+        discord_alert_on_plan_downgrade: bool | None = None,
+        discord_alert_on_account_connected: bool | None = None,
     ) -> DashboardSettings:
         settings = await self.get_or_create()
         if sticky_threads_enabled is not None:
@@ -161,6 +175,21 @@ class SettingsRepository:
             settings.additional_quota_routing_policies_json = additional_quota_routing_policies_json
         if weekly_pace_working_days is not None:
             settings.weekly_pace_working_days = weekly_pace_working_days
+        if discord_alerts_enabled is not None:
+            settings.discord_alerts_enabled = discord_alerts_enabled
+        # webhook_url is nullable: the caller resolves the desired value (blank -> None),
+        # so it is set unconditionally to allow clearing.
+        settings.discord_webhook_url = discord_webhook_url or None
+        if discord_alert_usage_threshold_pct is not None:
+            settings.discord_alert_usage_threshold_pct = discord_alert_usage_threshold_pct
+        if discord_alert_on_usage is not None:
+            settings.discord_alert_on_usage = discord_alert_on_usage
+        if discord_alert_on_needs_login is not None:
+            settings.discord_alert_on_needs_login = discord_alert_on_needs_login
+        if discord_alert_on_plan_downgrade is not None:
+            settings.discord_alert_on_plan_downgrade = discord_alert_on_plan_downgrade
+        if discord_alert_on_account_connected is not None:
+            settings.discord_alert_on_account_connected = discord_alert_on_account_connected
         await self.commit_refresh(settings)
         return settings
 

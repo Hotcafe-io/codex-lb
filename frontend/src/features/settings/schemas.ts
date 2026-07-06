@@ -93,6 +93,13 @@ export const DashboardSettingsSchema = z
       .optional()
       .default(100),
     weeklyPaceWorkingDays: WeeklyPaceWorkingDaysSchema,
+    discordAlertsEnabled: z.boolean().optional(),
+    discordWebhookUrl: z.string().nullable().optional(),
+    discordAlertUsageThresholdPct: z.number().gt(0).max(100).optional(),
+    discordAlertOnUsage: z.boolean().optional(),
+    discordAlertOnNeedsLogin: z.boolean().optional(),
+    discordAlertOnPlanDowngrade: z.boolean().optional(),
+    discordAlertOnAccountConnected: z.boolean().optional(),
   })
   .transform((settings) => {
     const legacyProvided = settings.stickyReallocationBudgetThresholdPct !== undefined;
@@ -147,6 +154,13 @@ export const SettingsUpdateRequestSchema = z.object({
   limitWarmupCooldownSeconds: z.number().int().min(60).optional(),
   limitWarmupMinAvailablePercent: z.number().positive().max(100).optional(),
   weeklyPaceWorkingDays: WeeklyPaceWorkingDaysValueSchema.optional(),
+  discordAlertsEnabled: z.boolean().optional(),
+  discordWebhookUrl: z.string().nullable().optional(),
+  discordAlertUsageThresholdPct: z.number().gt(0).max(100).optional(),
+  discordAlertOnUsage: z.boolean().optional(),
+  discordAlertOnNeedsLogin: z.boolean().optional(),
+  discordAlertOnPlanDowngrade: z.boolean().optional(),
+  discordAlertOnAccountConnected: z.boolean().optional(),
 });
 
 type ParsedDashboardSettings = z.infer<typeof DashboardSettingsSchema>;
